@@ -7,6 +7,7 @@ createApp({
       apiBaseUrl: "http://localhost:3000",
       lessons: [],
       cart: [],
+      showCart: false,
       searchQuery: "",
       selectedHub: "all",
       selectedTeacher: "all",
@@ -19,9 +20,22 @@ createApp({
   },
 
   computed: {
-    // cart
+    // to calculate the total cart spaces
     totalCartSpaces() {
       return this.cart.reduce((sum, item) => sum + item.quantity, 0);
+    },
+
+    // to calculate the total price of the booked lessons in the cart
+    cartTotalPrice() {
+      //   return this.cart.reduce(
+      //     (total, item) => total + item.price * item.quantity,
+      //     0,
+      //   );
+      let total = 0;
+      for (const item of this.cart) {
+        total += item.price * item.quantity;
+      }
+      return total;
     },
 
     // computed property to get a list of unique teacher names from the lessons array
@@ -136,6 +150,60 @@ createApp({
           quantity: 1,
         });
       }
+    },
+
+    // to find a matching lesson
+    findMatchingLesson(cartItem) {
+      const targetKey = cartItem._id || cartItem.id;
+      return this.lessons.find(
+        (lesson) => (lesson._id || lesson.id) === targetKey,
+      );
+    },
+
+    // checking if a particular lesson still has spaces
+    hasAvailableSpace(cartItem) {
+      const matchingLesson = this.findMatchingLesson(cartItem);
+      return matchingLesson ? matchingLesson.space > 0 : false;
+    },
+
+    // method to increase the quantity of spaces of a particular lesson in the cart
+    increaseCartQuantity(cartItem) {
+      const matchingLesson = this.findMatchingLesson(cartItem);
+      if (!matchingLesson || matchingLesson.space <= 0) {
+        return;
+      }
+
+      matchingLesson.space -= 1;
+      cartItem.quantity += 1;
+    },
+
+    // method to decrease the quantity of spaces of a particular lesson in the cart
+    decreaseCartQuantity(cartItem) {
+      const matchingLesson = this.findMatchingLesson(cartItem);
+      if (matchingLesson) {
+        matchingLesson.space += 1;
+      }
+
+      //   if the cart item is more than one in the cart, decrease if not, remove it since noting is left
+      if (cartItem.quantity > 1) {
+        cartItem.quantity -= 1;
+      } else {
+        this.cart = this.cart.filter(
+          (item) => (item._id || item.id) !== (cartItem._id || cartItem.id),
+        );
+      }
+    },
+
+    // method to remove a booked lesson from the cart totally
+    removeFromCart(cartItem) {
+      const matchingLesson = this.findMatchingLesson(cartItem);
+      if (matchingLesson) {
+        matchingLesson.space += cartItem.quantity;
+      }
+
+      this.cart = this.cart.filter(
+        (item) => (item._id || item.id) !== (cartItem._id || cartItem.id),
+      );
     },
 
     // method that runs whenever the user types in the search input field. It clears any existing timer and sets a new one to call the searchLessons method after 250 milliseconds of inactivity.
