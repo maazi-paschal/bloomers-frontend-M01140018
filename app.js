@@ -4,7 +4,7 @@ createApp({
   // data properties for the vue instance
   data() {
     return {
-      apiBaseUrl: "http://localhost:3000",
+      apiBaseUrl: "https://bloomers-backend-m01140018.onrender.com",
       lessons: [],
       cart: [],
       showCart: false,
