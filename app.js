@@ -16,6 +16,12 @@ createApp({
       searchTimer: null,
       loading: false,
       errorMessage: "",
+      // checkout form & validation state
+      countryCode: "+230",
+      customerName: "",
+      customerPhone: "",
+      checkoutSubmitted: false,
+      checkoutMessage: "",
     };
   },
 
@@ -36,6 +42,27 @@ createApp({
         total += item.price * item.quantity;
       }
       return total;
+    },
+
+    // name form input validation for the checkout
+    isNameValid() {
+      const cleanedName = this.customerName.trim();
+      const fullNameRegex = /^[A-Za-z'-]+(?:\s+[A-Za-z'-]+)+$/;
+      return fullNameRegex.test(cleanedName);
+    },
+
+    // phone number checkout form input validation (It only allows Mauritian mobile numbers, and they start with 5 or 7)
+    isPhoneValid() {
+      const cleanedPhone = this.customerPhone.trim();
+      const mauritianMobileRegex = /^[57]\d{7}$/;
+      return mauritianMobileRegex.test(cleanedPhone);
+    },
+
+    // to check if the user can checkout
+    isCheckoutValid() {
+      return (
+        this.cart.length > 0 && this.isNameValid && this.isPhoneValid
+      );
     },
 
     // computed property to get a list of unique teacher names from the lessons array
@@ -250,6 +277,30 @@ createApp({
     // method to toggle the sort order between ascending and descending
     toggleSortOrder() {
       this.sortOrder = this.sortOrder === "asc" ? "desc" : "asc";
+    },
+
+    // method to validate and stage the checkout payload before API submission
+    submitCheckout() {
+      this.checkoutSubmitted = true;
+      this.checkoutMessage = "";
+
+      if (!this.isCheckoutValid) {
+        return;
+      }
+
+      const orderPayload = {
+        name: this.customerName.trim(),
+        countryCode: this.countryCode,
+        phone: this.customerPhone.trim(),
+        fullPhone: `${this.countryCode} ${this.customerPhone.trim()}`,
+        lessonIDs: this.cart.map((item) => item.id),
+        spaces: this.totalCartSpaces,
+        totalPrice: this.cartTotalPrice,
+      };
+
+      console.log("Validated checkout payload:", orderPayload);
+      this.checkoutMessage =
+        "Details validated! Ready for order submission in the next step.";
     },
   },
 }).mount("#app");
