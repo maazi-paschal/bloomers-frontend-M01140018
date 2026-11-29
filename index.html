@@ -477,6 +477,141 @@
             </div>
           </div>
         </div>
+
+        <!-- About Us View -->
+        <div v-else-if="currentView === 'about'" class="py-2">
+          <div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+              <div>
+                <span
+                  class="badge text-bg-light border mb-2"
+                  style="color: var(--bloomers-green);"
+                >
+                  About Bloomers Mauritius
+                </span>
+                <h1 class="h3 fw-bold mb-2" style="color: var(--bloomers-green);">
+                  After-School Activities That Help Young Learners Bloom
+                </h1>
+                <p class="text-muted mb-0" style="max-width: 680px;">
+                  Bloomers connects Mauritian students aged 8–15 with engaging,
+                  affordable after-school lessons led by international teachers
+                  across local learning hubs.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-bloomers-primary"
+                @click="setView('lessons')"
+              >
+                <i class="fa-solid fa-compass me-1"></i>
+                Browse Lessons
+              </button>
+            </div>
+
+            <!-- The Problem & Our Solution -->
+            <div class="row g-4 py-3 border-top">
+              <div class="col-md-6">
+                <div class="p-3 rounded h-100" style="background-color: var(--bloomers-bg);">
+                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
+                    <i class="fa-solid fa-circle-exclamation me-2" style="color: var(--bloomers-gold);"></i>
+                    The Problem
+                  </h2>
+                  <p class="small text-muted mb-2">
+                    In Mauritius, families looking for meaningful after-school
+                    activities for children aged 8–15 often face limited options:
+                    private lessons can be expensive, schedules are hard to
+                    compare, and parents rarely know upfront how many spaces are
+                    actually left before reaching out.
+                  </p>
+                  <p class="small text-muted mb-0">
+                    As a result, many curious young learners miss out on
+                    practical, creative, and global learning experiences outside
+                    regular school hours.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 rounded h-100" style="background-color: var(--bloomers-bg);">
+                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
+                    <i class="fa-solid fa-lightbulb me-2" style="color: var(--bloomers-green);"></i>
+                    Our Solution
+                  </h2>
+                  <p class="small text-muted mb-2">
+                    Bloomers brings affordable, small-group after-school classes
+                    together in one transparent booking platform—with live space
+                    availability, clear pricing in Mauritian Rupees, and
+                    experienced international teachers.
+                  </p>
+                  <p class="small text-muted mb-0">
+                    Parents can filter by hub, teacher, or topic and reserve
+                    spots in seconds across Quatre Bornes, Rose Hill, and Ébène.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Three Core Pillars -->
+            <div class="row g-4 mt-1 pt-3 border-top">
+              <div class="col-md-4">
+                <h2 class="h6 fw-bold mb-2">
+                  <i class="fa-solid fa-seedling me-2" style="color: var(--bloomers-green);"></i>
+                  Our Mission
+                </h2>
+                <p class="small text-muted mb-0">
+                  Make practical, confidence-building after-school enrichment
+                  accessible to families in Mauritius without sacrificing quality
+                  or personal attention.
+                </p>
+              </div>
+
+              <div class="col-md-4">
+                <h2 class="h6 fw-bold mb-2">
+                  <i class="fa-solid fa-globe me-2" style="color: var(--bloomers-gold);"></i>
+                  International Teachers
+                </h2>
+                <p class="small text-muted mb-0">
+                  Students learn alongside experienced international educators who
+                  bring fresh teaching styles, hands-on activities, and
+                  supportive classroom energy.
+                </p>
+              </div>
+
+              <div class="col-md-4">
+                <h2 class="h6 fw-bold mb-2">
+                  <i class="fa-solid fa-location-dot me-2" style="color: var(--bloomers-green);"></i>
+                  Local Learning Hubs
+                </h2>
+                <p class="small text-muted mb-0">
+                  Sessions run across convenient hubs—including Quatre Bornes,
+                  Rose Hill, and Ébène—with live remaining spaces so parents
+                  can book with confidence.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="btn btn-bloomers-gold"
+              @click="setView('how-to-book')"
+            >
+              <i class="fa-solid fa-list-check me-1"></i>
+              See How to Book
+            </button>
+            <button
+              type="button"
+              class="btn btn-bloomers-help"
+              @click="setView('help')"
+            >
+              <i class="fa-solid fa-circle-question me-1"></i>
+              Contact &amp; Help
+            </button>
+          </div>
+        </div>
+
+
         <div v-else class="py-4">
           <div class="card shadow-sm border-0 p-4">
             <h2 class="h4 mb-2 text-capitalize">
