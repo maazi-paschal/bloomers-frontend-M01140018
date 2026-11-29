@@ -481,8 +481,8 @@
         <!-- About Us View -->
         <div v-else-if="currentView === 'about'" class="py-2">
           <div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
-              <div>
+            <div class="row g-4 align-items-center mb-4">
+              <div class="col-lg-8">
                 <span
                   class="badge text-bg-light border mb-2"
                   style="color: var(--bloomers-green);"
@@ -492,24 +492,44 @@
                 <h1 class="h3 fw-bold mb-2" style="color: var(--bloomers-green);">
                   After-School Activities That Help Young Learners Bloom
                 </h1>
-                <p class="text-muted mb-0" style="max-width: 680px;">
+                <p class="text-muted mb-3">
                   Bloomers connects Mauritian students aged 8–15 with engaging,
                   affordable after-school lessons led by international teachers
                   across local learning hubs.
                 </p>
+                <button
+                  type="button"
+                  class="btn btn-bloomers-primary"
+                  @click="setView('lessons')"
+                >
+                  <i class="fa-solid fa-compass me-1"></i>
+                  Browse Lessons
+                </button>
               </div>
-              <button
-                type="button"
-                class="btn btn-bloomers-primary"
-                @click="setView('lessons')"
-              >
-                <i class="fa-solid fa-compass me-1"></i>
-                Browse Lessons
-              </button>
+
+              <div class="col-lg-4">
+                <div
+                  class="p-4 rounded text-center border"
+                  style="background-color: var(--bloomers-bg);"
+                >
+                  <img
+                    :src="`${apiBaseUrl}/images/bloomers-logo.png`"
+                    alt="Bloomers Mauritius Emblem"
+                    class="img-fluid mb-2"
+                    style="max-height: 150px; width: auto; object-fit: contain;"
+                  />
+                  <div class="small fw-semibold" style="color: var(--bloomers-green);">
+                    Bloomers Mauritius
+                  </div>
+                  <div class="small text-muted">
+                    After-School Activities • Ages 8–15
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- The Problem & Our Solution -->
-            <div class="row g-4 py-3 border-top">
+            <div class="row g-4 py-3">
               <div class="col-md-6">
                 <div class="p-3 rounded h-100" style="background-color: var(--bloomers-bg);">
                   <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
