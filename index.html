@@ -632,6 +632,154 @@
         </div>
 
 
+        <!-- How to Book View -->
+        <div v-else-if="currentView === 'how-to-book'" class="py-2">
+          <div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+              <div>
+                <span
+                  class="badge text-bg-light border mb-2"
+                  style="color: var(--bloomers-green);"
+                >
+                  Booking Guide
+                </span>
+                <h1 class="h3 fw-bold mb-2" style="color: var(--bloomers-green);">
+                  How to Book a Lesson on Bloomers
+                </h1>
+                <p class="text-muted mb-0" style="max-width: 680px;">
+                  Reserving an after-school spot for ages 8–15 across Quatre
+                  Bornes, Rose Hill, or Ébène takes just a few quick steps.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-bloomers-primary"
+                @click="setView('lessons')"
+              >
+                <i class="fa-solid fa-compass me-1"></i>
+                Start Browsing
+              </button>
+            </div>
+
+            <div class="row g-4 pt-2 border-top">
+              <div class="col-md-6 col-lg-3">
+                <div class="p-3 rounded h-100 border" style="background-color: var(--bloomers-bg);">
+                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold);">
+                    Step 1
+                  </div>
+                  <h2 class="h6 fw-bold mb-2">Find a Lesson</h2>
+                  <p class="small text-muted mb-0">
+                    Search by topic or teacher, filter by hub (Quatre Bornes,
+                    Rose Hill, or Ébène), and sort by price or spaces left.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-3">
+                <div class="p-3 rounded h-100 border" style="background-color: var(--bloomers-bg);">
+                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold);">
+                    Step 2
+                  </div>
+                  <h2 class="h6 fw-bold mb-2">Add Spaces to Cart</h2>
+                  <p class="small text-muted mb-0">
+                    Click <strong>Add to Cart</strong> on any lesson with open
+                    spaces. Your cart badge updates live with total spaces.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-3">
+                <div class="p-3 rounded h-100 border" style="background-color: var(--bloomers-bg);">
+                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold);">
+                    Step 3
+                  </div>
+                  <h2 class="h6 fw-bold mb-2">Adjust Quantities</h2>
+                  <p class="small text-muted mb-0">
+                    Open the <strong>Cart</strong> to increase or decrease
+                    spaces, remove an item, or review your total in Rs.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-3">
+                <div class="p-3 rounded h-100 border" style="background-color: var(--bloomers-bg);">
+                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold);">
+                    Step 4
+                  </div>
+                  <h2 class="h6 fw-bold mb-2">Confirm Booking</h2>
+                  <p class="small text-muted mb-0">
+                    Enter your full name (letters only) and an 8-digit
+                    Mauritian <strong>+230</strong> mobile number starting with
+                    5 or 7, then click <strong>Checkout</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Booking FAQs Below the Steps -->
+            <div class="mt-4 pt-4 border-top">
+              <h2 class="h6 fw-bold mb-3" style="color: var(--bloomers-green);">
+                <i class="fa-solid fa-circle-question me-2" style="color: var(--bloomers-gold);"></i>
+                Quick Booking FAQs
+              </h2>
+              <div class="row g-3 small">
+                <div class="col-md-4">
+                  <div class="fw-semibold mb-1">Who are the lessons for?</div>
+                  <p class="text-muted mb-0">
+                    Activities are designed for young learners aged 8–15 across
+                    our hubs in Quatre Bornes, Rose Hill, and Ébène.
+                  </p>
+                </div>
+                <div class="col-md-4">
+                  <div class="fw-semibold mb-1">What phone number format is required?</div>
+                  <p class="text-muted mb-0">
+                    Checkout uses <strong>+230</strong> with an 8-digit Mauritian
+                    mobile number starting with 5 or 7—no spaces or hyphens.
+                  </p>
+                </div>
+                <div class="col-md-4">
+                  <div class="fw-semibold mb-1">Can I book multiple spaces at once?</div>
+                  <p class="text-muted mb-0">
+                    Yes—add a lesson to your cart and use the <strong>+</strong>
+                    and <strong>-</strong> buttons up to the available spaces
+                    shown.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-light border small text-muted mt-4 mb-0">
+              <i class="fa-solid fa-circle-info me-1" style="color: var(--bloomers-green);"></i>
+              <strong>Booking Tip:</strong> Available spaces update when an
+              order is placed—if a session fills up while browsing, check nearby
+              hubs or teachers.
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="btn btn-bloomers-gold"
+              @click="setView('lessons')"
+            >
+              <i class="fa-solid fa-book-open me-1"></i>
+              View Lessons
+            </button>
+            <button
+              type="button"
+              class="btn btn-bloomers-help"
+              @click="setView('help')"
+            >
+              <i class="fa-solid fa-circle-question me-1"></i>
+              Need Help?
+            </button>
+          </div>
+        </div>
+
+
+
+
+
         <div v-else class="py-4">
           <div class="card shadow-sm border-0 p-4">
             <h2 class="h4 mb-2 text-capitalize">
