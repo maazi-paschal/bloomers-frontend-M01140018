@@ -776,6 +776,142 @@
           </div>
         </div>
 
+        <!-- Help & Contact Us View -->
+        <div v-else-if="currentView === 'help'" class="py-2">
+          <div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+              <div>
+                <span
+                  class="badge text-bg-light border mb-2"
+                  style="color: var(--bloomers-green);"
+                >
+                  Support &amp; Contact
+                </span>
+                <h1 class="h3 fw-bold mb-2" style="color: var(--bloomers-green);">
+                  Help &amp; Contact Us
+                </h1>
+                <p class="text-muted mb-0" style="max-width: 680px;">
+                  Have a question about after-school activities for ages 8–15,
+                  hub locations, or placing a booking? Reach out to Bloomers
+                  Mauritius or check common questions below.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-bloomers-primary"
+                @click="setView('lessons')"
+              >
+                <i class="fa-solid fa-compass me-1"></i>
+                Browse Lessons
+              </button>
+            </div>
+
+            <div class="row g-4 pt-2 border-top">
+              <!-- Left Column: Contact Channels -->
+              <div class="col-lg-5">
+                <div
+                  class="p-4 rounded h-100 border"
+                  style="background-color: var(--bloomers-bg);"
+                >
+                  <h2 class="h6 fw-bold mb-3" style="color: var(--bloomers-green);">
+                    <i class="fa-solid fa-address-card me-2" style="color: var(--bloomers-gold);"></i>
+                    Bloomers Contact Details
+                  </h2>
+
+                  <div class="small d-flex flex-column gap-3">
+                    <div>
+                      <div class="text-muted">Business Name</div>
+                      <div class="fw-semibold">Bloomers Mauritius</div>
+                    </div>
+                    <div>
+                      <div class="text-muted">Main Hub / Address</div>
+                      <div class="fw-semibold">Quatre Bornes, Mauritius</div>
+                    </div>
+                    <div>
+                      <div class="text-muted">Phone Number</div>
+                      <div class="fw-semibold">+230 424 8810</div>
+                    </div>
+                    <div>
+                      <div class="text-muted">WhatsApp Support</div>
+                      <div class="fw-semibold">+230 5912 3456</div>
+                    </div>
+                    <div>
+                      <div class="text-muted">Active Hubs</div>
+                      <div class="fw-semibold">
+                        Quatre Bornes, Rose Hill &amp; Ébène
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Common Questions -->
+              <div class="col-lg-7">
+                <h2 class="h6 fw-bold mb-3" style="color: var(--bloomers-green);">
+                  <i class="fa-solid fa-circle-question me-2" style="color: var(--bloomers-gold);"></i>
+                  Common Questions
+                </h2>
+
+                <div class="d-flex flex-column gap-3 small">
+                  <div class="p-3 rounded border">
+                    <div class="fw-semibold mb-1">
+                      Why is my Cart button disabled on startup?
+                    </div>
+                    <p class="text-muted mb-0">
+                      The Cart button stays disabled while your cart is empty
+                      (and you're not already on the Cart view). Click
+                      <strong>Add to Cart</strong> on any available lesson to
+                      enable it.
+                    </p>
+                  </div>
+
+                  <div class="p-3 rounded border">
+                    <div class="fw-semibold mb-1">
+                      Why won't my mobile number be accepted at checkout?
+                    </div>
+                    <p class="text-muted mb-0">
+                      Bloomers accepts 8-digit Mauritian mobile numbers under
+                      <strong>+230</strong> starting with <strong>5</strong> or
+                      <strong>7</strong>, without spaces, hyphens, or extra
+                      country codes.
+                    </p>
+                  </div>
+
+                  <div class="p-3 rounded border">
+                    <div class="fw-semibold mb-1">
+                      How do I change or cancel spaces after adding to cart?
+                    </div>
+                    <p class="text-muted mb-0">
+                      Open <strong>Cart</strong> from the top bar and use the
+                      <strong>+</strong>, <strong>-</strong>, or trash icon next
+                      to a lesson before submitting your order.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="btn btn-bloomers-gold"
+              @click="setView('how-to-book')"
+            >
+              <i class="fa-solid fa-list-check me-1"></i>
+              How to Book Guide
+            </button>
+            <button
+              type="button"
+              class="btn btn-bloomers-help"
+              @click="setView('privacy')"
+            >
+              <i class="fa-solid fa-shield-halved me-1"></i>
+              Privacy Policy
+            </button>
+          </div>
+        </div>
+
 
 
 
