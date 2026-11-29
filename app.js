@@ -22,6 +22,9 @@ createApp({
       customerPhone: "",
       checkoutSubmitted: false,
       checkoutMessage: "",
+      checkoutError: "",
+      submittingOrder: false,
+      orderSuccessModal: false,
     };
   },
 
@@ -60,9 +63,7 @@ createApp({
 
     // to check if the user can checkout
     isCheckoutValid() {
-      return (
-        this.cart.length > 0 && this.isNameValid && this.isPhoneValid
-      );
+      return this.cart.length > 0 && this.isNameValid && this.isPhoneValid;
     },
 
     // computed property to get a list of unique teacher names from the lessons array
@@ -279,28 +280,95 @@ createApp({
       this.sortOrder = this.sortOrder === "asc" ? "desc" : "asc";
     },
 
-    // method to validate and stage the checkout payload before API submission
-    submitCheckout() {
+    // method to submit the order (POST /orders) and sync remaining lesson spaces (PUT /lessons/:id)
+    async submitCheckout() {
       this.checkoutSubmitted = true;
       this.checkoutMessage = "";
+      this.checkoutError = "";
 
-      if (!this.isCheckoutValid) {
+      if (!this.isCheckoutValid || this.submittingOrder) {
         return;
       }
+
+      this.submittingOrder = true;
 
       const orderPayload = {
         name: this.customerName.trim(),
         countryCode: this.countryCode,
         phone: this.customerPhone.trim(),
-        fullPhone: `${this.countryCode} ${this.customerPhone.trim()}`,
         lessonIDs: this.cart.map((item) => item.id),
         spaces: this.totalCartSpaces,
-        totalPrice: this.cartTotalPrice,
       };
 
-      console.log("Validated checkout payload:", orderPayload);
-      this.checkoutMessage =
-        "Details validated! Ready for order submission in the next step.";
+      try {
+        // Step 1: Create the order in MongoDB via POST /orders
+        const orderResponse = await fetch(`${this.apiBaseUrl}/orders`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(orderPayload),
+        });
+
+        const orderData = await orderResponse.json();
+        if (!orderResponse.ok) {
+          throw new Error(
+            orderData.error || "Unable to complete your booking right now.",
+          );
+        }
+
+        // Step 2: Update each booked lesson's remaining space count via PUT /lessons/:id
+        const spaceUpdateRequests = this.cart.map(async (cartItem) => {
+          const matchingLesson = this.findMatchingLesson(cartItem);
+          if (!matchingLesson) {
+            return;
+          }
+
+          const putResponse = await fetch(
+            `${this.apiBaseUrl}/lessons/${matchingLesson.id}`,
+            {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ space: matchingLesson.space }),
+            },
+          );
+
+          const putData = await putResponse.json();
+          if (!putResponse.ok) {
+            throw new Error(
+              putData.error ||
+                `Order saved, but failed to update spaces for ${cartItem.topic}.`,
+            );
+          }
+        });
+
+        await Promise.all(spaceUpdateRequests);
+
+        // Step 3: Reset cart & form fields, and show confirmation
+        const bookedName = this.customerName.trim();
+        this.cart = [];
+        this.customerName = "";
+        this.customerPhone = "";
+        this.checkoutSubmitted = false;
+        this.checkoutMessage = `Booking confirmed for ${bookedName}!${
+          orderData.orderId ? ` (Order ID: ${orderData.orderId})` : ""
+        }`;
+        this.orderSuccessModal = true;
+      } catch (error) {
+        this.checkoutError =
+          error.message || "Something went wrong while placing your order.";
+      } finally {
+        this.submittingOrder = false;
+      }
+    },
+
+    // method to close the order confirmation popup and return to the lessons view
+    returnToLessonsAfterOrder() {
+      this.orderSuccessModal = false;
+      this.checkoutMessage = "";
+      this.showCart = false;
     },
   },
 }).mount("#app");
