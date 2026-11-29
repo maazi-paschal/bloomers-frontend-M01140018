@@ -6,9 +6,8 @@ createApp({
     return {
       apiBaseUrl: "https://bloomers-backend-m01140018.onrender.com",
       lessons: [],
-      currentView: "lessons", // 'lessons' | 'about' | 'how-to-book' | 'help' | 'cart' | 'privacy'
+      currentView: "home", // 'lessons' | 'about' | 'how-to-book' | 'help' | 'cart' | 'privacy'
       cart: [],
-      showCart: false,
       searchQuery: "",
       selectedHub: "all",
       selectedTeacher: "all",
@@ -65,6 +64,23 @@ createApp({
     // to check if the user can checkout
     isCheckoutValid() {
       return this.cart.length > 0 && this.isNameValid && this.isPhoneValid;
+    },
+
+    // message displayed when no lessons match the search or active filters
+    noLessonsMessage() {
+      const query = this.searchQuery.trim();
+      if (query) {
+        return `No lesson found for "${query}".`;
+      }
+      return "No lessons match the selected filters.";
+    },
+
+    // fallback-safe message for the order confirmation modal
+    orderSuccessMessage() {
+      return (
+        this.checkoutMessage ||
+        "Your booking has been confirmed and lesson spaces have been updated."
+      );
     },
 
     // computed property to get a list of unique teacher names from the lessons array
@@ -375,6 +391,7 @@ createApp({
     // to change the current page display and scroll to the top after successful navigation
     setView(view) {
       const validViews = [
+        "home",
         "lessons",
         "about",
         "how-to-book",
@@ -388,7 +405,6 @@ createApp({
       }
     },
 
-
     // toggle for the art button in the navbar
     toggleCartView() {
       if (this.currentView === "cart") {
@@ -397,6 +413,5 @@ createApp({
         this.setView("cart");
       }
     },
-
   },
 }).mount("#app");

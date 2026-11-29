@@ -26,7 +26,7 @@
           <a
             href="#"
             class="navbar-brand d-flex align-items-center py-1"
-            @click.prevent="setView('lessons')"
+            @click.prevent="setView('home')"
           >
             <img
               :src="`${apiBaseUrl}/images/bloomers-logo.png`"
@@ -55,10 +55,20 @@
                 <a
                   href="#"
                   class="nav-link bloomers-nav-link px-3"
+                  :class="{ active: currentView === 'home' }"
+                  @click.prevent="setView('home')"
+                >
+                  Home
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  href="#"
+                  class="nav-link bloomers-nav-link px-3"
                   :class="{ active: currentView === 'lessons' }"
                   @click.prevent="setView('lessons')"
                 >
-                  Homepage
+                  Lessons
                 </a>
               </li>
               <li class="nav-item">
@@ -113,7 +123,236 @@
       </nav>
 
       <main class="container pb-5">
-        <div v-if="currentView === 'lessons'">
+        <!-- Homepage View -->
+        <div v-if="currentView === 'home'" class="py-2">
+          <!-- Hero Section -->
+          <div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-8">
+                <span
+                  class="badge text-bg-light border mb-2"
+                  style="color: var(--bloomers-green)"
+                >
+                  Mauritius • Ages 8–15
+                </span>
+                <h1
+                  class="display-6 fw-bold mb-3"
+                  style="color: var(--bloomers-green)"
+                >
+                  Affordable After-School Activities with International Teachers
+                </h1>
+                <p class="text-muted mb-4" style="max-width: 640px">
+                  Bloomers offers engaging, affordable after-school activities
+                  for Mauritian students aged 8–15 in collaboration with
+                  international teachers.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-bloomers-primary px-4 py-2"
+                    @click="setView('lessons')"
+                  >
+                    <i class="fa-solid fa-compass me-1"></i>
+                    Explore Available Lessons
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-bloomers-gold px-4 py-2"
+                    @click="setView('how-to-book')"
+                  >
+                    <i class="fa-solid fa-list-check me-1"></i>
+                    How to Book
+                  </button>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div
+                  class="p-4 rounded text-center border"
+                  style="background-color: var(--bloomers-bg)"
+                >
+                  <img
+                    :src="`${apiBaseUrl}/images/bloomers-logo.png`"
+                    alt="Bloomers Mauritius Logo"
+                    class="img-fluid mb-2"
+                    style="max-height: 140px; width: auto; object-fit: contain"
+                  />
+                  <div
+                    class="fw-semibold small"
+                    style="color: var(--bloomers-green)"
+                  >
+                    Bloomers Mauritius
+                  </div>
+                  <div class="text-muted small">
+                    After-school learning for ages 8–15
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Benefits Section -->
+          <div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"
+            >
+              <div>
+                <h2
+                  class="h4 fw-bold mb-1"
+                  style="color: var(--bloomers-green)"
+                >
+                  Why Bloomers
+                </h2>
+                <p class="text-muted small mb-0">
+                  Simple, practical after-school learning tailored for Mauritian
+                  families.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-sm btn-bloomers-primary"
+                @click="setView('lessons')"
+              >
+                Explore Lessons
+              </button>
+            </div>
+
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div
+                  class="p-3 rounded border h-100"
+                  style="background-color: var(--bloomers-bg)"
+                >
+                  <h3 class="h6 fw-bold mb-2">
+                    <i
+                      class="fa-solid fa-tag me-2"
+                      style="color: var(--bloomers-gold)"
+                    ></i>
+                    Affordable for Families
+                  </h3>
+                  <p class="small text-muted mb-0">
+                    Accessible after-school sessions designed to keep enrichment
+                    within reach for Mauritian households.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div
+                  class="p-3 rounded border h-100"
+                  style="background-color: var(--bloomers-bg)"
+                >
+                  <h3 class="h6 fw-bold mb-2">
+                    <i
+                      class="fa-solid fa-globe me-2"
+                      style="color: var(--bloomers-green)"
+                    ></i>
+                    International Teachers
+                  </h3>
+                  <p class="small text-muted mb-0">
+                    Learn with international educators who bring fresh teaching
+                    approaches and hands-on activities.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div
+                  class="p-3 rounded border h-100"
+                  style="background-color: var(--bloomers-bg)"
+                >
+                  <h3 class="h6 fw-bold mb-2">
+                    <i
+                      class="fa-solid fa-child-reaching me-2"
+                      style="color: var(--bloomers-gold)"
+                    ></i>
+                    Made for Ages 8–15
+                  </h3>
+                  <p class="small text-muted mb-0">
+                    Activities built specifically for young learners aged 8–15
+                    with clear space availability.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simple Dummy Reviews Section -->
+          <div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
+            <h2 class="h4 fw-bold mb-1" style="color: var(--bloomers-green)">
+              Parent &amp; Student Reviews
+            </h2>
+            <p class="text-muted small mb-4">
+              Sample reviews from families looking into Bloomers after-school
+              activities.
+            </p>
+
+            <div class="row g-4 mb-4">
+              <div class="col-md-4">
+                <div class="p-3 rounded border h-100">
+                  <p class="small text-muted mb-2">
+                    "Great value and super clear to see available spaces before
+                    booking after-school sessions."
+                  </p>
+                  <div class="small fw-semibold">Nadia P.</div>
+                  <div class="text-muted" style="font-size: 0.78rem">
+                    Parent • Mauritius
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="p-3 rounded border h-100">
+                  <p class="small text-muted mb-2">
+                    "Having international teachers makes after-school learning
+                    feel fresh and exciting for my son."
+                  </p>
+                  <div class="small fw-semibold">Dev K.</div>
+                  <div class="text-muted" style="font-size: 0.78rem">
+                    Parent • Mauritius
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="p-3 rounded border h-100">
+                  <p class="small text-muted mb-2">
+                    "Fun after-school activities where I can pick up new skills
+                    with kids my age."
+                  </p>
+                  <div class="small fw-semibold">Zara M., Age 12</div>
+                  <div class="text-muted" style="font-size: 0.78rem">
+                    Student • Mauritius
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <button
+                type="button"
+                class="btn btn-bloomers-gold px-4 py-2"
+                @click="setView('lessons')"
+              >
+                <i class="fa-solid fa-compass me-1"></i>
+                Explore Available Lessons
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div v-else-if="currentView === 'lessons'">
+          <div class="mb-4">
+            <h1 class="h3 fw-bold mb-1" style="color: var(--bloomers-green)">
+              After-School Lessons
+            </h1>
+            <p class="text-muted small mb-0">
+              Browse affordable sessions for ages 8–15 with international
+              teachers across Quatre Bornes, Rose Hill, and Ébène—filter by hub
+              or teacher, check live spaces, and add spots to your cart.
+            </p>
+          </div>
+
           <!-- Sorting and Searching lessons by topic, hub, teacher, price or spaces left. -->
           <div class="row g-2 mb-4 align-items-center">
             <div class="col-md-3">
@@ -198,9 +437,7 @@
             v-else-if="sortedLessons.length === 0"
             class="text-center py-5 border rounded bg-light"
           >
-            <p class="mb-2 fw-semibold">
-              {{ searchQuery.trim() ? `No lesson found for "${searchQuery.trim()}".` : 'No lessons match the selected filters.' }}
-            </p>
+            <p class="mb-2 fw-semibold">{{ noLessonsMessage }}</p>
             <p class="text-muted small mb-3">
               Try clearing your search or switching the hub or teacher filter.
             </p>
@@ -289,7 +526,8 @@
             ></i>
             <h5 class="mb-2">No lessons blooming in your cart yet!</h5>
             <p class="text-muted mb-3">
-              Explore activities across Quatre Bornes, Rose Hill, and Ébène and save a spot for your learner.
+              Explore activities across Quatre Bornes, Rose Hill, and Ébène and
+              save a spot for your learner.
             </p>
             <button
               type="button"
@@ -485,11 +723,14 @@
               <div class="col-lg-8">
                 <span
                   class="badge text-bg-light border mb-2"
-                  style="color: var(--bloomers-green);"
+                  style="color: var(--bloomers-green)"
                 >
                   About Bloomers Mauritius
                 </span>
-                <h1 class="h3 fw-bold mb-2" style="color: var(--bloomers-green);">
+                <h1
+                  class="h3 fw-bold mb-2"
+                  style="color: var(--bloomers-green)"
+                >
                   After-School Activities That Help Young Learners Bloom
                 </h1>
                 <p class="text-muted mb-3">
@@ -510,15 +751,18 @@
               <div class="col-lg-4">
                 <div
                   class="p-4 rounded text-center border"
-                  style="background-color: var(--bloomers-bg);"
+                  style="background-color: var(--bloomers-bg)"
                 >
                   <img
                     :src="`${apiBaseUrl}/images/bloomers-logo.png`"
                     alt="Bloomers Mauritius Emblem"
                     class="img-fluid mb-2"
-                    style="max-height: 150px; width: auto; object-fit: contain;"
+                    style="max-height: 150px; width: auto; object-fit: contain"
                   />
-                  <div class="small fw-semibold" style="color: var(--bloomers-green);">
+                  <div
+                    class="small fw-semibold"
+                    style="color: var(--bloomers-green)"
+                  >
                     Bloomers Mauritius
                   </div>
                   <div class="small text-muted">
@@ -531,17 +775,26 @@
             <!-- The Problem & Our Solution -->
             <div class="row g-4 py-3">
               <div class="col-md-6">
-                <div class="p-3 rounded h-100" style="background-color: var(--bloomers-bg);">
-                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
-                    <i class="fa-solid fa-circle-exclamation me-2" style="color: var(--bloomers-gold);"></i>
+                <div
+                  class="p-3 rounded h-100"
+                  style="background-color: var(--bloomers-bg)"
+                >
+                  <h2
+                    class="h6 fw-bold mb-2"
+                    style="color: var(--bloomers-green)"
+                  >
+                    <i
+                      class="fa-solid fa-circle-exclamation me-2"
+                      style="color: var(--bloomers-gold)"
+                    ></i>
                     The Problem
                   </h2>
                   <p class="small text-muted mb-2">
                     In Mauritius, families looking for meaningful after-school
-                    activities for children aged 8–15 often face limited options:
-                    private lessons can be expensive, schedules are hard to
-                    compare, and parents rarely know upfront how many spaces are
-                    actually left before reaching out.
+                    activities for children aged 8–15 often face limited
+                    options: private lessons can be expensive, schedules are
+                    hard to compare, and parents rarely know upfront how many
+                    spaces are actually left before reaching out.
                   </p>
                   <p class="small text-muted mb-0">
                     As a result, many curious young learners miss out on
@@ -552,9 +805,18 @@
               </div>
 
               <div class="col-md-6">
-                <div class="p-3 rounded h-100" style="background-color: var(--bloomers-bg);">
-                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
-                    <i class="fa-solid fa-lightbulb me-2" style="color: var(--bloomers-green);"></i>
+                <div
+                  class="p-3 rounded h-100"
+                  style="background-color: var(--bloomers-bg)"
+                >
+                  <h2
+                    class="h6 fw-bold mb-2"
+                    style="color: var(--bloomers-green)"
+                  >
+                    <i
+                      class="fa-solid fa-lightbulb me-2"
+                      style="color: var(--bloomers-green)"
+                    ></i>
                     Our Solution
                   </h2>
                   <p class="small text-muted mb-2">
@@ -575,37 +837,46 @@
             <div class="row g-4 mt-1 pt-3 border-top">
               <div class="col-md-4">
                 <h2 class="h6 fw-bold mb-2">
-                  <i class="fa-solid fa-seedling me-2" style="color: var(--bloomers-green);"></i>
+                  <i
+                    class="fa-solid fa-seedling me-2"
+                    style="color: var(--bloomers-green)"
+                  ></i>
                   Our Mission
                 </h2>
                 <p class="small text-muted mb-0">
                   Make practical, confidence-building after-school enrichment
-                  accessible to families in Mauritius without sacrificing quality
-                  or personal attention.
+                  accessible to families in Mauritius without sacrificing
+                  quality or personal attention.
                 </p>
               </div>
 
               <div class="col-md-4">
                 <h2 class="h6 fw-bold mb-2">
-                  <i class="fa-solid fa-globe me-2" style="color: var(--bloomers-gold);"></i>
+                  <i
+                    class="fa-solid fa-globe me-2"
+                    style="color: var(--bloomers-gold)"
+                  ></i>
                   International Teachers
                 </h2>
                 <p class="small text-muted mb-0">
-                  Students learn alongside experienced international educators who
-                  bring fresh teaching styles, hands-on activities, and
+                  Students learn alongside experienced international educators
+                  who bring fresh teaching styles, hands-on activities, and
                   supportive classroom energy.
                 </p>
               </div>
 
               <div class="col-md-4">
                 <h2 class="h6 fw-bold mb-2">
-                  <i class="fa-solid fa-location-dot me-2" style="color: var(--bloomers-green);"></i>
+                  <i
+                    class="fa-solid fa-location-dot me-2"
+                    style="color: var(--bloomers-green)"
+                  ></i>
                   Local Learning Hubs
                 </h2>
                 <p class="small text-muted mb-0">
                   Sessions run across convenient hubs—including Quatre Bornes,
-                  Rose Hill, and Ébène—with live remaining spaces so parents
-                  can book with confidence.
+                  Rose Hill, and Ébène—with live remaining spaces so parents can
+                  book with confidence.
                 </p>
               </div>
             </div>
@@ -631,22 +902,26 @@
           </div>
         </div>
 
-
         <!-- How to Book View -->
         <div v-else-if="currentView === 'how-to-book'" class="py-2">
           <div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4"
+            >
               <div>
                 <span
                   class="badge text-bg-light border mb-2"
-                  style="color: var(--bloomers-green);"
+                  style="color: var(--bloomers-green)"
                 >
                   Booking Guide
                 </span>
-                <h1 class="h3 fw-bold mb-2" style="color: var(--bloomers-green);">
+                <h1
+                  class="h3 fw-bold mb-2"
+                  style="color: var(--bloomers-green)"
+                >
                   How to Book a Lesson on Bloomers
                 </h1>
-                <p class="text-muted mb-0" style="max-width: 680px;">
+                <p class="text-muted mb-0" style="max-width: 680px">
                   Reserving an after-school spot for ages 8–15 across Quatre
                   Bornes, Rose Hill, or Ébène takes just a few quick steps.
                 </p>
@@ -663,8 +938,11 @@
 
             <div class="row g-4 pt-2 border-top">
               <div class="col-md-6 col-lg-3">
-                <div class="p-3 rounded h-100 border" style="background-color: var(--bloomers-bg);">
-                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold);">
+                <div
+                  class="p-3 rounded h-100 border"
+                  style="background-color: var(--bloomers-bg)"
+                >
+                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold)">
                     Step 1
                   </div>
                   <h2 class="h6 fw-bold mb-2">Find a Lesson</h2>
@@ -676,8 +954,11 @@
               </div>
 
               <div class="col-md-6 col-lg-3">
-                <div class="p-3 rounded h-100 border" style="background-color: var(--bloomers-bg);">
-                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold);">
+                <div
+                  class="p-3 rounded h-100 border"
+                  style="background-color: var(--bloomers-bg)"
+                >
+                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold)">
                     Step 2
                   </div>
                   <h2 class="h6 fw-bold mb-2">Add Spaces to Cart</h2>
@@ -689,8 +970,11 @@
               </div>
 
               <div class="col-md-6 col-lg-3">
-                <div class="p-3 rounded h-100 border" style="background-color: var(--bloomers-bg);">
-                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold);">
+                <div
+                  class="p-3 rounded h-100 border"
+                  style="background-color: var(--bloomers-bg)"
+                >
+                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold)">
                     Step 3
                   </div>
                   <h2 class="h6 fw-bold mb-2">Adjust Quantities</h2>
@@ -702,15 +986,18 @@
               </div>
 
               <div class="col-md-6 col-lg-3">
-                <div class="p-3 rounded h-100 border" style="background-color: var(--bloomers-bg);">
-                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold);">
+                <div
+                  class="p-3 rounded h-100 border"
+                  style="background-color: var(--bloomers-bg)"
+                >
+                  <div class="fw-bold mb-1" style="color: var(--bloomers-gold)">
                     Step 4
                   </div>
                   <h2 class="h6 fw-bold mb-2">Confirm Booking</h2>
                   <p class="small text-muted mb-0">
-                    Enter your full name (letters only) and an 8-digit
-                    Mauritian <strong>+230</strong> mobile number starting with
-                    5 or 7, then click <strong>Checkout</strong>.
+                    Enter your full name (letters only) and an 8-digit Mauritian
+                    <strong>+230</strong> mobile number starting with 5 or 7,
+                    then click <strong>Checkout</strong>.
                   </p>
                 </div>
               </div>
@@ -718,8 +1005,11 @@
 
             <!-- Quick Booking FAQs Below the Steps -->
             <div class="mt-4 pt-4 border-top">
-              <h2 class="h6 fw-bold mb-3" style="color: var(--bloomers-green);">
-                <i class="fa-solid fa-circle-question me-2" style="color: var(--bloomers-gold);"></i>
+              <h2 class="h6 fw-bold mb-3" style="color: var(--bloomers-green)">
+                <i
+                  class="fa-solid fa-circle-question me-2"
+                  style="color: var(--bloomers-gold)"
+                ></i>
                 Quick Booking FAQs
               </h2>
               <div class="row g-3 small">
@@ -731,25 +1021,33 @@
                   </p>
                 </div>
                 <div class="col-md-4">
-                  <div class="fw-semibold mb-1">What phone number format is required?</div>
+                  <div class="fw-semibold mb-1">
+                    What phone number format is required?
+                  </div>
                   <p class="text-muted mb-0">
-                    Checkout uses <strong>+230</strong> with an 8-digit Mauritian
-                    mobile number starting with 5 or 7—no spaces or hyphens.
+                    Checkout uses <strong>+230</strong> with an 8-digit
+                    Mauritian mobile number starting with 5 or 7—no spaces or
+                    hyphens.
                   </p>
                 </div>
                 <div class="col-md-4">
-                  <div class="fw-semibold mb-1">Can I book multiple spaces at once?</div>
+                  <div class="fw-semibold mb-1">
+                    Can I book multiple spaces at once?
+                  </div>
                   <p class="text-muted mb-0">
-                    Yes—add a lesson to your cart and use the <strong>+</strong>
-                    and <strong>-</strong> buttons up to the available spaces
-                    shown.
+                    Yes—add a lesson to your cart and use the
+                    <strong>+</strong> and <strong>-</strong> buttons up to the
+                    available spaces shown.
                   </p>
                 </div>
               </div>
             </div>
 
             <div class="alert alert-light border small text-muted mt-4 mb-0">
-              <i class="fa-solid fa-circle-info me-1" style="color: var(--bloomers-green);"></i>
+              <i
+                class="fa-solid fa-circle-info me-1"
+                style="color: var(--bloomers-green)"
+              ></i>
               <strong>Booking Tip:</strong> Available spaces update when an
               order is placed—if a session fills up while browsing, check nearby
               hubs or teachers.
@@ -779,18 +1077,23 @@
         <!-- Help & Contact Us View -->
         <div v-else-if="currentView === 'help'" class="py-2">
           <div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4"
+            >
               <div>
                 <span
                   class="badge text-bg-light border mb-2"
-                  style="color: var(--bloomers-green);"
+                  style="color: var(--bloomers-green)"
                 >
                   Support &amp; Contact
                 </span>
-                <h1 class="h3 fw-bold mb-2" style="color: var(--bloomers-green);">
+                <h1
+                  class="h3 fw-bold mb-2"
+                  style="color: var(--bloomers-green)"
+                >
                   Help &amp; Contact Us
                 </h1>
-                <p class="text-muted mb-0" style="max-width: 680px;">
+                <p class="text-muted mb-0" style="max-width: 680px">
                   Have a question about after-school activities for ages 8–15,
                   hub locations, or placing a booking? Reach out to Bloomers
                   Mauritius or check common questions below.
@@ -811,10 +1114,16 @@
               <div class="col-lg-5">
                 <div
                   class="p-4 rounded h-100 border"
-                  style="background-color: var(--bloomers-bg);"
+                  style="background-color: var(--bloomers-bg)"
                 >
-                  <h2 class="h6 fw-bold mb-3" style="color: var(--bloomers-green);">
-                    <i class="fa-solid fa-address-card me-2" style="color: var(--bloomers-gold);"></i>
+                  <h2
+                    class="h6 fw-bold mb-3"
+                    style="color: var(--bloomers-green)"
+                  >
+                    <i
+                      class="fa-solid fa-address-card me-2"
+                      style="color: var(--bloomers-gold)"
+                    ></i>
                     Bloomers Contact Details
                   </h2>
 
@@ -847,8 +1156,14 @@
 
               <!-- Right Column: Common Questions -->
               <div class="col-lg-7">
-                <h2 class="h6 fw-bold mb-3" style="color: var(--bloomers-green);">
-                  <i class="fa-solid fa-circle-question me-2" style="color: var(--bloomers-gold);"></i>
+                <h2
+                  class="h6 fw-bold mb-3"
+                  style="color: var(--bloomers-green)"
+                >
+                  <i
+                    class="fa-solid fa-circle-question me-2"
+                    style="color: var(--bloomers-gold)"
+                  ></i>
                   Common Questions
                 </h2>
 
@@ -912,25 +1227,26 @@
           </div>
         </div>
 
-
-
-
-
         <!-- Privacy Policy View -->
         <div v-else-if="currentView === 'privacy'" class="py-2">
           <div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4"
+            >
               <div>
                 <span
                   class="badge text-bg-light border mb-2"
-                  style="color: var(--bloomers-green);"
+                  style="color: var(--bloomers-green)"
                 >
                   Data &amp; Privacy
                 </span>
-                <h1 class="h3 fw-bold mb-2" style="color: var(--bloomers-green);">
+                <h1
+                  class="h3 fw-bold mb-2"
+                  style="color: var(--bloomers-green)"
+                >
                   Privacy Policy
                 </h1>
-                <p class="text-muted mb-0" style="max-width: 680px;">
+                <p class="text-muted mb-0" style="max-width: 680px">
                   How Bloomers Mauritius collects, uses, and protects booking
                   details when parents and guardians reserve after-school
                   activities for learners aged 8–15.
@@ -950,10 +1266,16 @@
               <div class="col-md-6">
                 <div
                   class="p-3 rounded h-100 border"
-                  style="background-color: var(--bloomers-bg);"
+                  style="background-color: var(--bloomers-bg)"
                 >
-                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
-                    <i class="fa-solid fa-database me-2" style="color: var(--bloomers-gold);"></i>
+                  <h2
+                    class="h6 fw-bold mb-2"
+                    style="color: var(--bloomers-green)"
+                  >
+                    <i
+                      class="fa-solid fa-database me-2"
+                      style="color: var(--bloomers-gold)"
+                    ></i>
                     1. Information We Collect
                   </h2>
                   <p class="text-muted mb-0">
@@ -968,10 +1290,16 @@
               <div class="col-md-6">
                 <div
                   class="p-3 rounded h-100 border"
-                  style="background-color: var(--bloomers-bg);"
+                  style="background-color: var(--bloomers-bg)"
                 >
-                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
-                    <i class="fa-solid fa-clipboard-check me-2" style="color: var(--bloomers-green);"></i>
+                  <h2
+                    class="h6 fw-bold mb-2"
+                    style="color: var(--bloomers-green)"
+                  >
+                    <i
+                      class="fa-solid fa-clipboard-check me-2"
+                      style="color: var(--bloomers-green)"
+                    ></i>
                     2. How We Use Your Details
                   </h2>
                   <p class="text-muted mb-0">
@@ -986,10 +1314,16 @@
               <div class="col-md-6">
                 <div
                   class="p-3 rounded h-100 border"
-                  style="background-color: var(--bloomers-bg);"
+                  style="background-color: var(--bloomers-bg)"
                 >
-                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
-                    <i class="fa-solid fa-lock me-2" style="color: var(--bloomers-green);"></i>
+                  <h2
+                    class="h6 fw-bold mb-2"
+                    style="color: var(--bloomers-green)"
+                  >
+                    <i
+                      class="fa-solid fa-lock me-2"
+                      style="color: var(--bloomers-green)"
+                    ></i>
                     3. Data Protection &amp; Sharing
                   </h2>
                   <p class="text-muted mb-0">
@@ -1004,15 +1338,21 @@
               <div class="col-md-6">
                 <div
                   class="p-3 rounded h-100 border"
-                  style="background-color: var(--bloomers-bg);"
+                  style="background-color: var(--bloomers-bg)"
                 >
-                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
-                    <i class="fa-solid fa-envelope-open-text me-2" style="color: var(--bloomers-gold);"></i>
+                  <h2
+                    class="h6 fw-bold mb-2"
+                    style="color: var(--bloomers-green)"
+                  >
+                    <i
+                      class="fa-solid fa-envelope-open-text me-2"
+                      style="color: var(--bloomers-gold)"
+                    ></i>
                     4. Questions or Updates
                   </h2>
                   <p class="text-muted mb-0">
-                    To update or ask about a reservation made under your
-                    number, contact Bloomers Mauritius in Quatre Bornes at
+                    To update or ask about a reservation made under your number,
+                    contact Bloomers Mauritius in Quatre Bornes at
                     <strong>+230 424 8810</strong> or via WhatsApp at
                     <strong>+230 5912 3456</strong>.
                   </p>
@@ -1040,7 +1380,6 @@
             </button>
           </div>
         </div>
-        
       </main>
 
       <!-- Footer -->
@@ -1052,7 +1391,7 @@
               <a
                 href="#"
                 class="d-inline-block mb-2"
-                @click.prevent="setView('lessons')"
+                @click.prevent="setView('home')"
               >
                 <img
                   :src="`${apiBaseUrl}/images/bloomers-logo.png`"
@@ -1077,8 +1416,16 @@
                   <a
                     href="#"
                     class="bloomers-footer-link"
+                    @click.prevent="setView('home')"
+                    >Home</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="bloomers-footer-link"
                     @click.prevent="setView('lessons')"
-                    >Homepage</a
+                    >Lessons</a
                   >
                 </li>
                 <li>
@@ -1170,9 +1517,7 @@
             <h4 id="orderSuccessTitle" class="card-title fw-bold mb-2">
               Order Placed Successfully!
             </h4>
-            <p class="text-muted mb-4">
-              {{ checkoutMessage || 'Your booking has been confirmed and lesson spaces have been updated.' }}
-            </p>
+            <p class="text-muted mb-4">{{ orderSuccessMessage }}</p>
             <button
               type="button"
               class="btn btn-bloomers-primary w-100"
