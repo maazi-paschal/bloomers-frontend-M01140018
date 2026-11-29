@@ -916,24 +916,131 @@
 
 
 
-        <div v-else class="py-4">
-          <div class="card shadow-sm border-0 p-4">
-            <h2 class="h4 mb-2 text-capitalize">
-              {{ currentView.replace('-', ' ') }}
-            </h2>
-            <p class="text-muted mb-3">Just a temporary view (Placeholder)</p>
-            <div>
+        <!-- Privacy Policy View -->
+        <div v-else-if="currentView === 'privacy'" class="py-2">
+          <div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+              <div>
+                <span
+                  class="badge text-bg-light border mb-2"
+                  style="color: var(--bloomers-green);"
+                >
+                  Data &amp; Privacy
+                </span>
+                <h1 class="h3 fw-bold mb-2" style="color: var(--bloomers-green);">
+                  Privacy Policy
+                </h1>
+                <p class="text-muted mb-0" style="max-width: 680px;">
+                  How Bloomers Mauritius collects, uses, and protects booking
+                  details when parents and guardians reserve after-school
+                  activities for learners aged 8–15.
+                </p>
+              </div>
               <button
                 type="button"
-                class="btn btn-bloomers-gold"
+                class="btn btn-bloomers-primary"
                 @click="setView('lessons')"
               >
                 <i class="fa-solid fa-compass me-1"></i>
-                Explore Available Lessons
+                Browse Lessons
               </button>
             </div>
+
+            <div class="row g-4 pt-3 border-top small">
+              <div class="col-md-6">
+                <div
+                  class="p-3 rounded h-100 border"
+                  style="background-color: var(--bloomers-bg);"
+                >
+                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
+                    <i class="fa-solid fa-database me-2" style="color: var(--bloomers-gold);"></i>
+                    1. Information We Collect
+                  </h2>
+                  <p class="text-muted mb-0">
+                    When you place a booking at checkout, we collect only the
+                    information needed to reserve your spot: your full name,
+                    your Mauritian mobile number (<strong>+230</strong>), and
+                    the selected lesson IDs and space quantities.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div
+                  class="p-3 rounded h-100 border"
+                  style="background-color: var(--bloomers-bg);"
+                >
+                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
+                    <i class="fa-solid fa-clipboard-check me-2" style="color: var(--bloomers-green);"></i>
+                    2. How We Use Your Details
+                  </h2>
+                  <p class="text-muted mb-0">
+                    Your booking details are used strictly to record your
+                    reservation, update remaining lesson spaces across our
+                    Mauritius hubs, and contact you via phone or WhatsApp if
+                    there is a schedule update.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div
+                  class="p-3 rounded h-100 border"
+                  style="background-color: var(--bloomers-bg);"
+                >
+                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
+                    <i class="fa-solid fa-lock me-2" style="color: var(--bloomers-green);"></i>
+                    3. Data Protection &amp; Sharing
+                  </h2>
+                  <p class="text-muted mb-0">
+                    Bloomers Mauritius does not sell or rent parent or student
+                    contact details to third parties. Booking records are only
+                    accessible to authorized Bloomers coordinators and hub
+                    administrators.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div
+                  class="p-3 rounded h-100 border"
+                  style="background-color: var(--bloomers-bg);"
+                >
+                  <h2 class="h6 fw-bold mb-2" style="color: var(--bloomers-green);">
+                    <i class="fa-solid fa-envelope-open-text me-2" style="color: var(--bloomers-gold);"></i>
+                    4. Questions or Updates
+                  </h2>
+                  <p class="text-muted mb-0">
+                    To update or ask about a reservation made under your
+                    number, contact Bloomers Mauritius in Quatre Bornes at
+                    <strong>+230 424 8810</strong> or via WhatsApp at
+                    <strong>+230 5912 3456</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="btn btn-bloomers-gold"
+              @click="setView('about')"
+            >
+              <i class="fa-solid fa-seedling me-1"></i>
+              About Bloomers
+            </button>
+            <button
+              type="button"
+              class="btn btn-bloomers-help"
+              @click="setView('help')"
+            >
+              <i class="fa-solid fa-circle-question me-1"></i>
+              Help &amp; Contact Us
+            </button>
           </div>
         </div>
+        
       </main>
 
       <!-- Footer -->
