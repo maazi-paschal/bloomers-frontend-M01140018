@@ -1,4 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bloomers-green: #0e4b2e;
+  --bloomers-green-hover: #196f3d;
+  --bloomers-gold: #d89626;
+  --bloomers-gold-hover: #b87b18;
+  --bloomers-bg: #faf9f5;
+  --bloomers-surface: #ffffff;
+  --bloomers-text: #1e293b;
+  --bloomers-muted: #64748b;
+  --bloomers-border: #e2e5de;
+}
 
 [v-cloak] {
   display: none;
+}
+
+body {
+  font-family:
+    "Plus Jakarta Sans",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: var(--bloomers-bg);
+  color: var(--bloomers-text);
+}
+
+.bloomers-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bloomers-main {
+  flex: 1 0 auto;
+}
+
+/* Navbar & Brand Logo */
+.bloomers-navbar {
+  background-color: var(--bloomers-surface);
+  border-bottom: 1px solid var(--bloomers-border);
+}
+
+.bloomers-logo {
+  height: 62px;
+  width: auto;
+  object-fit: contain;
+}
+
+
+.bloomers-nav-link {
+  color: var(--bloomers-text);
+  font-weight: 500;
+  background-color: transparent !important;
+  border-radius: 0;
+  display: inline-block;
+  transform: scale(1);
+  transition:
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.bloomers-nav-link:hover,
+.bloomers-nav-link:focus {
+  color: var(--bloomers-green-hover);
+  background-color: transparent !important;
+  transform: scale(1.05);
+}
+.bloomers-nav-link.active {
+  color: var(--bloomers-green);
+  background-color: transparent !important;
+  font-weight: 600;
+}
+
+/* Brand Buttons */
+.btn-bloomers-primary {
+  background-color: var(--bloomers-green);
+  border-color: var(--bloomers-green);
+  color: #ffffff;
+}
+
+.btn-bloomers-primary:hover,
+.btn-bloomers-primary:focus {
+  background-color: var(--bloomers-green-hover);
+  border-color: var(--bloomers-green-hover);
+  color: #ffffff;
+}
+
+.btn-bloomers-gold {
+  background-color: var(--bloomers-gold);
+  border-color: var(--bloomers-gold);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-bloomers-gold:hover,
+.btn-bloomers-gold:focus {
+  background-color: var(--bloomers-gold-hover);
+  border-color: var(--bloomers-gold-hover);
+  color: #ffffff;
+}
+
+.btn-bloomers-help {
+  color: var(--bloomers-green);
+  border: 1.5px solid var(--bloomers-green);
+  background-color: transparent;
+  font-weight: 500;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-bloomers-help:hover,
+.btn-bloomers-help:focus,
+.btn-bloomers-help.active-view {
+  color: #ffffff;
+  background-color: var(--bloomers-green);
+  border-color: var(--bloomers-green);
+  transform: scale(1.03);
+}
+
+/* Footer */
+.bloomers-footer {
+  background-color: var(--bloomers-surface);
+  border-top: 2px solid var(--bloomers-green);
+  color: var(--bloomers-text);
+}
+
+
+.bloomers-footer-logo {
+  height: 68px;
+  width: auto;
+  object-fit: contain;
+}
+
+.bloomers-footer-heading {
+  color: var(--bloomers-green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.bloomers-footer-link {
+  color: var(--bloomers-text);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-block;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.bloomers-footer-link:hover,
+.bloomers-footer-link:focus {
+  color: var(--bloomers-green-hover);
+  transform: translateX(3px);
+}
+
+.bloomers-contact-label {
+  color: var(--bloomers-muted);
+  display: inline-block;
+  min-width: 112px;
+}
+
+.bloomers-footer-bottom {
+  border-top: 1px solid var(--bloomers-border);
+  color: var(--bloomers-muted);
+  font-size: 0.8125rem;
+}
+
+/* sort button style */
+.btn-bloomers-sort {
+  color: var(--bloomers-green);
+  border: 1px solid var(--bloomers-border);
+  background-color: var(--bloomers-surface);
+  font-weight: 500;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-bloomers-sort:hover,
+.btn-bloomers-sort:focus {
+  color: var(--bloomers-green);
+  border-color: var(--bloomers-green);
+  background-color: rgba(14, 75, 46, 0.06);
 }

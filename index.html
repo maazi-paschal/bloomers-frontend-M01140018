@@ -18,38 +18,102 @@
   </head>
 
   <body>
-    <div id="app" v-cloak>
-      <!-- navigation bar with brand, descriptionand cart navigation -->
-      <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div id="app" v-cloak class="bloomers-shell">
+      <!-- navigation bar with logo, main pages, help and cart navigation -->
+      <nav class="navbar navbar-expand-lg bloomers-navbar sticky-top mb-4">
         <div class="container">
-          <a class="navbar-brand fw-bold" href="#"
-            ><i class="fa-solid fa-seedling me-2"></i>Bloomers</a
+          <!-- On the Left: Bloomers Logo -->
+          <a
+            href="#"
+            class="navbar-brand d-flex align-items-center py-1"
+            @click.prevent="setView('lessons')"
           >
-          <span class="navbar-text text-light small"
-            >After-school activities for emerging minds (Ages 8-15)</span
-          >
+            <img
+              :src="`${apiBaseUrl}/images/bloomers-logo.png`"
+              alt="Bloomers Logo"
+              class="bloomers-logo"
+            />
+          </a>
 
-          <!-- cart navigation -->
-          <div class="d-flex align-items-center gap-3">
-            <button
-              type="button"
-              class="btn btn-light btn-sm"
-              :disabled="!showCart && cart.length === 0"
-              @click="showCart = !showCart"
-            >
-              <i class="fa-solid fa-cart-shopping me-1"></i>
-              {{showCart ? 'Back to Lessons' : 'Cart' }}
-              <span class="badge bg-dark ms-1">
-                <!-- <i class="fa-solid fa-cart-shopping me-1"></i> -->
-                {{ totalCartSpaces }}
-              </span>
-            </button>
+          <!-- Mobile menu toggle -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#bloomersNavbar"
+            aria-controls="bloomersNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <!-- Navigation links and the right actions -->
+          <div class="collapse navbar-collapse" id="bloomersNavbar">
+            <ul class="navbar-nav mx-lg-auto mb-2 mb-lg-0 gap-lg-1">
+              <li class="nav-item">
+                <a
+                  href="#"
+                  class="nav-link bloomers-nav-link px-3"
+                  :class="{ active: currentView === 'lessons' }"
+                  @click.prevent="setView('lessons')"
+                >
+                  Homepage
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  href="#"
+                  class="nav-link bloomers-nav-link px-3"
+                  :class="{ active: currentView === 'about' }"
+                  @click.prevent="setView('about')"
+                >
+                  About Us
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  href="#"
+                  class="nav-link bloomers-nav-link px-3"
+                  :class="{ active: currentView === 'how-to-book' }"
+                  @click.prevent="setView('how-to-book')"
+                >
+                  How to Book
+                </a>
+              </li>
+            </ul>
+
+            <!-- On the Right: Help/Contact Us and  Cart -->
+            <div class="d-flex align-items-center gap-2">
+              <button
+                type="button"
+                class="btn btn-sm btn-bloomers-help px-3"
+                :class=" { 'active-view': currentView === 'help' } "
+                @click="setView('help')"
+              >
+                <i class="fa-solid fa-circle-question me-1"></i>
+                Help
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-sm btn-bloomers-primary px-3"
+                :disabled="currentView !== 'cart' && cart.length === 0"
+                @click="toggleCartView"
+              >
+                <i class="fa-solid fa-cart-shopping me-1"></i>
+                {{ currentView === 'cart' ? 'Back to Lessons' : 'Cart' }}
+                <span class="badge bg-light text-dark ms-1">
+                  {{ totalCartSpaces }}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </nav>
 
       <main class="container pb-5">
-        <div v-if="!showCart">
+        <div v-if="currentView === 'lessons'">
           <!-- Sorting and Searching lessons by topic, hub, teacher, price or spaces left. -->
           <div class="row g-2 mb-4 align-items-center">
             <div class="col-md-3">
@@ -109,7 +173,7 @@
             <!-- setting the sort order to ascending or descending based on user selection. -->
             <div class="col-md-2">
               <button
-                class="btn btn-outline-dark w-100"
+                class="btn btn-bloomers-sort w-100"
                 type="button"
                 @click="toggleSortOrder"
               >
@@ -127,6 +191,27 @@
           <!-- error handling -->
           <div v-else-if="errorMessage" class="alert alert-danger">
             {{ errorMessage }}
+          </div>
+
+          <!-- no matching lessons state -->
+          <div
+            v-else-if="sortedLessons.length === 0"
+            class="text-center py-5 border rounded bg-light"
+          >
+            <p class="mb-2 fw-semibold">
+              {{ searchQuery.trim() ? `No lesson found for "${searchQuery.trim()}".` : 'No lessons match the selected filters.' }}
+            </p>
+            <p class="text-muted small mb-3">
+              Try clearing your search or switching the hub or teacher filter.
+            </p>
+            <button
+              v-if="searchQuery.trim()"
+              type="button"
+              class="btn btn-sm btn-bloomers-sort"
+              @click="clearSearch"
+            >
+              Clear Search
+            </button>
           </div>
           <div v-else class="row g-4">
             <!-- Content for when no errors and not loading -->
@@ -165,7 +250,7 @@
                   </div>
 
                   <button
-                    class="btn btn-primary btn-sm w-100"
+                    class="btn btn-bloomers-primary btn-sm w-100"
                     type="button"
                     :disabled="lesson.space <= 0"
                     @click="addToCart(lesson)"
@@ -180,7 +265,7 @@
         </div>
 
         <!-- The cart view -->
-        <div v-else>
+        <div v-else-if="currentView === 'cart'">
           <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="h4 mb-0">
               <i class="fa-solid fa-cart-shopping me-2"></i>Your Booking Cart
@@ -188,7 +273,7 @@
             <button
               type="button"
               class="btn btn-outline-secondary btn-sm"
-              @click="showCart = false"
+              @click="setView('lessons')"
             >
               <i class="fa-solid fa-arrow-left me-1"></i>Continue Browsing
             </button>
@@ -204,13 +289,12 @@
             ></i>
             <h5 class="mb-2">No lessons blooming in your cart yet!</h5>
             <p class="text-muted mb-3">
-              Explore activities across Quatre Bornes, Rose Hill, and Ébène and
-              save a spot for your learner.
+              Explore activities across Quatre Bornes, Rose Hill, and Ébène and save a spot for your learner.
             </p>
             <button
               type="button"
-              class="btn btn-primary"
-              @click="showCart = false"
+              class="btn btn-bloomers-gold"
+              @click="setView('lessons')"
             >
               <i class="fa-solid fa-compass me-1"></i>
               Explore Lessons
@@ -368,7 +452,7 @@
 
                     <button
                       type="submit"
-                      class="btn btn-primary w-100"
+                      class="btn btn-bloomers-primary w-100"
                       :disabled="!isCheckoutValid || submittingOrder"
                     >
                       <span v-if="submittingOrder">
@@ -387,19 +471,138 @@
                     >
                       {{ checkoutError }}
                     </div>
-                    <!-- <div
-                      v-if="checkoutMessage"
-                      class="alert alert-success small mt-3 mb-0"
-                    >
-                      {{ checkoutMessage }}
-                    </div> -->
                   </form>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        <div v-else class="py-4">
+          <div class="card shadow-sm border-0 p-4">
+            <h2 class="h4 mb-2 text-capitalize">
+              {{ currentView.replace('-', ' ') }}
+            </h2>
+            <p class="text-muted mb-3">Just a temporary view (Placeholder)</p>
+            <div>
+              <button
+                type="button"
+                class="btn btn-bloomers-gold"
+                @click="setView('lessons')"
+              >
+                <i class="fa-solid fa-compass me-1"></i>
+                Explore Available Lessons
+              </button>
+            </div>
+          </div>
+        </div>
       </main>
+
+      <!-- Footer -->
+      <footer class="bloomers-footer pt-5 pb-3 mt-auto">
+        <div class="container">
+          <div class="row gy-4 gx-lg-5 align-items-start pb-4">
+            <!-- Column 1: Brand Logo + Tagline -->
+            <div class="col-lg-4">
+              <a
+                href="#"
+                class="d-inline-block mb-2"
+                @click.prevent="setView('lessons')"
+              >
+                <img
+                  :src="`${apiBaseUrl}/images/bloomers-logo.png`"
+                  alt="Bloomers Logo"
+                  class="bloomers-footer-logo"
+                />
+              </a>
+              <p
+                class="small text-muted mb-0"
+                style="max-width: 300px; line-height: 1.6"
+              >
+                Affordable after-school activities for Mauritian students aged
+                8–15 with international teachers.
+              </p>
+            </div>
+
+            <!-- Column 2: Navigation & Policies -->
+            <div class="col-sm-6 col-lg-4">
+              <h6 class="bloomers-footer-heading">Explore</h6>
+              <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                <li>
+                  <a
+                    href="#"
+                    class="bloomers-footer-link"
+                    @click.prevent="setView('lessons')"
+                    >Homepage</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="bloomers-footer-link"
+                    @click.prevent="setView('about')"
+                    >About Us</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="bloomers-footer-link"
+                    @click.prevent="setView('how-to-book')"
+                    >How to Book</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="bloomers-footer-link"
+                    @click.prevent="setView('help')"
+                    >Help &amp; Contact Us</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="bloomers-footer-link"
+                    @click.prevent="setView('privacy')"
+                    >Privacy Policy</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Column 3: Contact Details -->
+            <div class="col-sm-6 col-lg-4">
+              <h6 class="bloomers-footer-heading">Contact Us</h6>
+              <div class="small d-flex flex-column gap-2">
+                <div>
+                  <span class="bloomers-contact-label">Business</span>
+                  <strong class="fw-semibold">Bloomers Mauritius</strong>
+                </div>
+                <div>
+                  <span class="bloomers-contact-label">Hub Location</span>
+                  <strong class="fw-semibold">Quatre Bornes, Mauritius</strong>
+                </div>
+                <div>
+                  <span class="bloomers-contact-label">Phone</span>
+                  <strong class="fw-semibold">+230 424 8810</strong>
+                </div>
+                <div>
+                  <span class="bloomers-contact-label">WhatsApp</span>
+                  <strong class="fw-semibold">+230 5912 3456</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Bar -->
+          <div
+            class="bloomers-footer-bottom pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2"
+          >
+            <span>&copy; 2026 Bloomers Mauritius. All rights reserved.</span>
+            <span>After-school learning hubs across Mauritius</span>
+          </div>
+        </div>
+      </footer>
 
       <!-- Order Confirmation Popup Modal -->
       <div
@@ -426,7 +629,7 @@
             </p>
             <button
               type="button"
-              class="btn btn-primary w-100"
+              class="btn btn-bloomers-primary w-100"
               @click="returnToLessonsAfterOrder"
             >
               <i class="fa-solid fa-arrow-left me-1"></i>
@@ -437,6 +640,8 @@
       </div>
     </div>
 
+    <!-- Bootstrap JS Bundle (for responsive navbar collapse) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script>
     <!-- Vue JS Script -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script src="app.js"></script>

@@ -6,6 +6,7 @@ createApp({
     return {
       apiBaseUrl: "https://bloomers-backend-m01140018.onrender.com",
       lessons: [],
+      currentView: "lessons", // 'lessons' | 'about' | 'how-to-book' | 'help' | 'cart' | 'privacy'
       cart: [],
       showCart: false,
       searchQuery: "",
@@ -368,7 +369,34 @@ createApp({
     returnToLessonsAfterOrder() {
       this.orderSuccessModal = false;
       this.checkoutMessage = "";
-      this.showCart = false;
+      this.setView("lessons");
     },
+
+    // to change the current page display and scroll to the top after successful navigation
+    setView(view) {
+      const validViews = [
+        "lessons",
+        "about",
+        "how-to-book",
+        "help",
+        "cart",
+        "privacy",
+      ];
+      if (validViews.includes(view)) {
+        this.currentView = view;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    },
+
+
+    // toggle for the art button in the navbar
+    toggleCartView() {
+      if (this.currentView === "cart") {
+        this.setView("lessons");
+      } else if (this.cart.length > 0) {
+        this.setView("cart");
+      }
+    },
+
   },
 }).mount("#app");
